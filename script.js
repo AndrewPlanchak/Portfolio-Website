@@ -60,3 +60,22 @@ function animateBlobs() {
 }
 
 animateBlobs();
+
+document.querySelectorAll('.button-text').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const projectId = btn.getAttribute('data-project') + '-projects';
+    const projectList = document.getElementById(projectId);
+    const isActive = projectList.classList.contains('active');
+
+    // Close all project lists
+    document.querySelectorAll('.project-list').forEach(list => {
+      list.classList.remove('active');
+    });
+
+    // If not already open, open the clicked one
+    if (!isActive) {
+      projectList.classList.add('active');
+    }
+    // If already open, all lists stay closed
+  });
+});
